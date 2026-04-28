@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DFW Housing Group — Private Investment</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --cream:#faf8f4; --cream-2:#f3efe8; --cream-3:#ece7dc;
+      --turq:#2e9e96; --turq-light:#e8f5f4; --turq-mid:#c4e4e2; --turq-dark:#1d7870;
+      --ink:#1a1f1e; --ink-soft:#3a4140; --muted:#8a9896; --white:#ffffff;
+    }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Jost',sans-serif; background:var(--cream); color:var(--ink); overflow-x:hidden; }
+
+    .eyebrow {
+      font-family:'Jost',sans-serif; font-size:10px; font-weight:500;
+      letter-spacing:0.3em; text-transform:uppercase; color:var(--turq);
+      display:flex; align-items:center; gap:16px;
+    }
+    .eyebrow::before { content:''; display:block; width:24px; height:1px; background:var(--turq); }
+
+    /* Logo classes */
+    .logo-dark  { height:44px; width:auto; display:block; }
+    .logo-sm    { height:36px; width:auto; display:block; }
+    .logo-white { height:32px; width:auto; display:block; filter:brightness(0) invert(1); }
+    .logo-foot  { height:44px; width:auto; display:block; }
+
+    /* NAV */
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:100;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:0 64px; height:76px;
+      background:rgba(250,248,244,0.95); backdrop-filter:blur(20px);
+      border-bottom:1px solid var(--cream-3);
+    }
+    .nav-links { display:flex; gap:40px; list-style:none; align-items:center; }
+    .nav-links a { font-size:11px; font-weight:400; letter-spacing:0.15em; text-transform:uppercase; color:var(--muted); text-decoration:none; transition:color .25s; }
+    .nav-links a:hover { color:var(--ink); }
+    .nav-cta { background:var(--ink)!important; color:var(--cream)!important; padding:11px 28px!important; letter-spacing:0.12em!important; transition:background .25s!important; }
+    .nav-cta:hover { background:var(--turq)!important; color:var(--white)!important; }
+
+    /* HERO */
+    .hero { min-height:100vh; display:grid; grid-template-columns:52% 48%; padding-top:76px; }
+    .hero-left { display:flex; flex-direction:column; justify-content:center; padding:100px 64px 100px 96px; animation:fadeUp 1s ease both; }
+    .hero-eyebrow { margin-bottom:32px; }
+    h1.hero-title { font-family:'Cormorant Garamond',serif; font-size:clamp(56px,6vw,86px); font-weight:300; line-height:1.05; color:var(--ink); margin-bottom:32px; }
+    h1.hero-title em { font-style:italic; color:var(--turq); }
+    h1.hero-title .rule { display:block; width:48px; height:1px; background:var(--turq); margin:20px 0; }
+    .hero-sub { font-size:15px; font-weight:300; line-height:1.9; color:var(--muted); max-width:420px; margin-bottom:56px; }
+    .hero-sub strong { color:var(--ink-soft); font-weight:400; }
+    .hero-actions { display:flex; gap:16px; flex-wrap:wrap; margin-bottom:64px; }
+    .btn-primary { background:var(--ink); color:var(--cream); padding:16px 44px; font-size:11px; font-weight:500; letter-spacing:0.18em; text-transform:uppercase; text-decoration:none; border:1px solid var(--ink); transition:background .25s,transform .2s; }
+    .btn-primary:hover { background:var(--turq); border-color:var(--turq); transform:translateY(-2px); }
+    .btn-secondary { border:1px solid var(--cream-3); color:var(--ink-soft); background:transparent; padding:16px 44px; font-size:11px; font-weight:400; letter-spacing:0.18em; text-transform:uppercase; text-decoration:none; transition:all .25s; }
+    .btn-secondary:hover { border-color:var(--turq); color:var(--turq); }
+    .hero-contact { display:flex; border-top:1px solid var(--cream-3); padding-top:40px; }
+    .hc { flex:1; padding-right:32px; border-right:1px solid var(--cream-3); margin-right:32px; }
+    .hc:last-child { border-right:none; margin-right:0; }
+    .hc-label { font-size:9px; font-weight:500; letter-spacing:0.3em; text-transform:uppercase; color:var(--muted); margin-bottom:6px; }
+    .hc-val { font-family:'Cormorant Garamond',serif; font-size:17px; font-weight:400; color:var(--ink); }
+    .hc-val a { color:var(--turq); text-decoration:none; transition:color .2s; }
+    .hc-val a:hover { color:var(--ink); }
+    .hero-right { position:relative; overflow:hidden; animation:fadeIn 1.4s ease both .4s; }
+    .hero-right .hero-bg { width:100%; height:100%; object-fit:cover; filter:brightness(.88); }
+    .hero-right::before { content:''; position:absolute; inset:0; z-index:1; background:linear-gradient(to right,var(--cream) 0%,transparent 15%); }
+    .hero-float { position:absolute; bottom:48px; left:-1px; z-index:2; background:var(--white); border-top:2px solid var(--turq); padding:20px 28px; box-shadow:0 24px 64px rgba(30,40,38,.1); display:flex; align-items:center; gap:16px; }
+    .hero-float-text { font-family:'Cormorant Garamond',serif; font-size:15px; font-weight:300; color:var(--ink); }
+
+    /* BAND */
+    .band { background:var(--cream-2); border-top:1px solid var(--cream-3); border-bottom:1px solid var(--cream-3); display:grid; grid-template-columns:repeat(4,1fr); }
+    .band-item { padding:36px 48px; border-right:1px solid var(--cream-3); transition:background .3s; }
+    .band-item:last-child { border-right:none; }
+    .band-item:hover { background:var(--turq-light); }
+    .band-num { font-family:'Cormorant Garamond',serif; font-size:40px; font-weight:300; color:var(--turq); line-height:1; }
+    .band-label { font-size:10px; font-weight:400; letter-spacing:0.18em; text-transform:uppercase; color:var(--muted); margin-top:6px; }
+
+    /* MARQUEE */
+    .marquee { overflow:hidden; white-space:nowrap; padding:18px 0; background:var(--ink); }
+    .marquee-track { display:inline-flex; animation:marquee 28s linear infinite; }
+    .m-item { font-family:'Cormorant Garamond',serif; font-size:16px; font-style:italic; font-weight:300; letter-spacing:0.08em; color:rgba(250,248,244,.6); padding:0 40px; }
+    .m-dot { color:var(--turq); font-style:normal; font-size:8px; vertical-align:middle; }
+    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+    /* INVEST */
+    .invest { padding:140px 96px; background:var(--cream); }
+    .invest-head { display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:end; margin-bottom:80px; }
+    .invest-head-title { font-family:'Cormorant Garamond',serif; font-size:clamp(40px,4.5vw,60px); font-weight:300; line-height:1.1; color:var(--ink); }
+    .invest-head-title em { font-style:italic; color:var(--turq); }
+    .invest-head-right { font-size:15px; font-weight:300; line-height:1.85; color:var(--muted); }
+    .invest-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--cream-3); }
+    .invest-card { background:var(--cream); padding:56px 48px; transition:background .35s; cursor:default; }
+    .invest-card:hover { background:var(--turq-light); }
+    .ic-num { font-family:'Cormorant Garamond',serif; font-size:11px; font-weight:400; letter-spacing:0.3em; text-transform:uppercase; color:var(--turq); margin-bottom:40px; }
+    .ic-title { font-family:'Cormorant Garamond',serif; font-size:32px; font-weight:300; line-height:1.1; color:var(--ink); margin-bottom:20px; }
+    .ic-title em { font-style:italic; color:var(--turq); }
+    .ic-rule { width:28px; height:1px; background:var(--turq-mid); margin-bottom:20px; }
+    .ic-desc { font-size:14px; font-weight:300; line-height:1.85; color:var(--muted); }
+
+    /* WHY */
+    .why { background:var(--cream-2); border-top:1px solid var(--cream-3); border-bottom:1px solid var(--cream-3); padding:140px 96px; display:grid; grid-template-columns:5fr 6fr; gap:96px; align-items:start; }
+    .why-title { font-family:'Cormorant Garamond',serif; font-size:clamp(38px,4vw,56px); font-weight:300; line-height:1.1; color:var(--ink); margin:16px 0 28px; }
+    .why-title em { font-style:italic; color:var(--turq); }
+    .why-body { font-size:15px; font-weight:300; line-height:1.9; color:var(--muted); margin-bottom:48px; }
+    .why-body strong { color:var(--ink-soft); font-weight:400; }
+    .contact-card { background:var(--white); border:1px solid var(--cream-3); border-top:2px solid var(--turq); padding:40px 44px; }
+    .cc-logo-wrap { margin-bottom:20px; }
+    .cc-name { font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:400; color:var(--ink); margin-bottom:4px; }
+    .cc-title-label { font-size:10px; font-weight:500; letter-spacing:0.25em; text-transform:uppercase; color:var(--turq); margin-bottom:28px; }
+    .cc-row { display:flex; align-items:center; gap:14px; font-size:14px; font-weight:300; color:var(--ink-soft); margin-bottom:14px; }
+    .cc-row:last-child { margin-bottom:0; }
+    .cc-icon { font-size:13px; width:20px; text-align:center; color:var(--turq); }
+    .cc-row a { color:var(--ink); text-decoration:none; transition:color .2s; }
+    .cc-row a:hover { color:var(--turq); }
+    .why-item { padding:32px 0; border-bottom:1px solid var(--cream-3); transition:padding-left .3s; cursor:default; }
+    .why-item:first-child { border-top:1px solid var(--cream-3); }
+    .why-item:hover { padding-left:12px; }
+    .why-item:hover .wi-title { color:var(--turq); }
+    .wi-num { font-family:'Cormorant Garamond',serif; font-size:11px; font-style:italic; color:var(--muted); margin-bottom:8px; letter-spacing:0.1em; }
+    .wi-title { font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:400; color:var(--ink); margin-bottom:10px; transition:color .3s; }
+    .wi-desc { font-size:13px; font-weight:300; line-height:1.8; color:var(--muted); }
+
+    /* PROCESS */
+    .process { padding:140px 96px; background:var(--cream); }
+    .process-head { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:72px; flex-wrap:wrap; gap:24px; }
+    .process-title { font-family:'Cormorant Garamond',serif; font-size:clamp(36px,4vw,54px); font-weight:300; line-height:1.1; color:var(--ink); }
+    .process-title em { font-style:italic; color:var(--turq); }
+    .process-desc { font-size:14px; font-weight:300; color:var(--muted); max-width:300px; line-height:1.8; text-align:right; }
+    .process-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--cream-3); }
+    .process-card { background:var(--cream-2); padding:52px 40px; transition:background .3s; cursor:default; }
+    .process-card:hover { background:var(--turq-light); }
+    .process-card:hover .pc-title { color:var(--turq); }
+    .pc-step { font-family:'Cormorant Garamond',serif; font-size:72px; font-weight:300; line-height:1; color:var(--cream-3); margin-bottom:20px; transition:color .3s; }
+    .process-card:hover .pc-step { color:var(--turq-mid); }
+    .pc-title { font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:400; color:var(--ink); margin-bottom:14px; transition:color .3s; }
+    .pc-desc { font-size:13px; font-weight:300; line-height:1.8; color:var(--muted); }
+
+    /* IMAGE BREAK */
+    .img-break { height:460px; position:relative; overflow:hidden; }
+    .img-break img { width:100%; height:100%; object-fit:cover; filter:brightness(.75) saturate(.8); }
+    .img-break-overlay { position:absolute; inset:0; background:linear-gradient(to right,rgba(250,248,244,.4) 0%,transparent 50%),linear-gradient(to top,rgba(26,31,30,.4) 0%,transparent 60%); }
+    .img-break-text { position:absolute; bottom:56px; left:96px; }
+    .ibt-quote { font-family:'Cormorant Garamond',serif; font-size:clamp(26px,3vw,40px); font-weight:300; font-style:italic; color:var(--white); line-height:1.3; max-width:600px; margin-bottom:16px; }
+    .ibt-attr { font-size:11px; font-weight:400; letter-spacing:0.2em; text-transform:uppercase; color:rgba(255,255,255,.55); }
+
+    /* CTA */
+    .cta { padding:140px 96px; background:var(--ink); display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; position:relative; overflow:hidden; }
+    .cta::before { content:''; position:absolute; top:-200px; right:-200px; width:600px; height:600px; border-radius:50%; background:radial-gradient(circle,rgba(46,158,150,.08) 0%,transparent 70%); pointer-events:none; }
+    .cta .eyebrow { color:var(--turq); margin-bottom:24px; }
+    .cta .eyebrow::before { background:var(--turq); }
+    .cta-title { font-family:'Cormorant Garamond',serif; font-size:clamp(42px,4.5vw,64px); font-weight:300; line-height:1.05; color:var(--cream); }
+    .cta-title em { font-style:italic; color:var(--turq); }
+    .cta-sub { font-size:15px; font-weight:300; line-height:1.85; color:rgba(250,248,244,.5); margin-top:24px; }
+    .cta-right { display:flex; flex-direction:column; gap:16px; }
+    .cta-box { background:rgba(250,248,244,.04); border:1px solid rgba(250,248,244,.1); padding:40px 44px; }
+    .cta-box-label { font-size:9px; font-weight:500; letter-spacing:0.3em; text-transform:uppercase; color:var(--turq); margin-bottom:20px; }
+    .cta-box-logo-wrap { margin-bottom:20px; }
+    .cta-box-name { font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:400; color:var(--cream); margin-bottom:20px; }
+    .cta-box-row { display:flex; align-items:center; gap:12px; font-size:14px; font-weight:300; color:rgba(250,248,244,.55); margin-bottom:12px; }
+    .cta-box-row:last-child { margin-bottom:0; }
+    .cta-box-row a { color:rgba(250,248,244,.8); text-decoration:none; transition:color .2s; }
+    .cta-box-row a:hover { color:var(--turq); }
+    .cta-box-icon { color:var(--turq); width:18px; }
+    .btn-turq { background:var(--turq); color:var(--white); padding:18px 0; font-size:11px; font-weight:500; letter-spacing:0.2em; text-transform:uppercase; text-decoration:none; text-align:center; display:block; transition:background .25s,transform .2s; }
+    .btn-turq:hover { background:var(--turq-dark); transform:translateY(-2px); }
+
+    /* FOOTER */
+    footer { background:var(--cream-2); border-top:1px solid var(--cream-3); padding:72px 96px 40px; }
+    .footer-top { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:48px; margin-bottom:60px; }
+    .footer-tagline { font-size:13px; font-weight:300; color:var(--muted); margin-top:16px; line-height:1.7; max-width:240px; }
+    .footer-col-head { font-size:9px; font-weight:500; letter-spacing:0.3em; text-transform:uppercase; color:var(--turq); margin-bottom:20px; }
+    .footer-col a { display:block; font-size:13px; font-weight:300; color:var(--muted); text-decoration:none; margin-bottom:10px; transition:color .2s; letter-spacing:0.02em; }
+    .footer-col a:hover { color:var(--ink); }
+    .footer-bottom { border-top:1px solid var(--cream-3); padding-top:28px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+    .footer-copy { font-size:11px; color:var(--muted); letter-spacing:0.08em; }
+
+    @keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+    @media(max-width:1000px) {
+      nav { padding:0 24px; }
+      .nav-links { display:none; }
+      .hero { grid-template-columns:1fr; }
+      .hero-left { padding:72px 32px 60px; }
+      .hero-right { height:360px; }
+      .band { grid-template-columns:1fr 1fr; }
+      .invest { padding:96px 32px; }
+      .invest-head { grid-template-columns:1fr; gap:24px; }
+      .invest-grid { grid-template-columns:1fr; }
+      .why { grid-template-columns:1fr; padding:96px 32px; gap:56px; }
+      .process { padding:96px 32px; }
+      .process-head { flex-direction:column; }
+      .process-desc { text-align:left; }
+      .process-grid { grid-template-columns:1fr 1fr; }
+      .img-break-text { left:32px; }
+      .cta { grid-template-columns:1fr; padding:96px 32px; gap:48px; }
+      footer { padding:64px 32px 36px; }
+      .footer-top { grid-template-columns:1fr 1fr; gap:40px; }
+      .hero-contact { flex-direction:column; gap:24px; }
+      .hc { border-right:none; margin-right:0; padding-right:0; border-bottom:1px solid var(--cream-3); padding-bottom:20px; }
+      .hc:last-child { border-bottom:none; padding-bottom:0; }
+    }
+  </style>
+</head>
+<body>
+
+<script>
+  // The user's uploaded logo will be embedded here as a base64 data URL
+  // We load the image from the uploaded file and set it on all logo <img> tags
+  window.LOGO_SRC = null;
+
+  function setLogos(src) {
+    document.querySelectorAll('.logo-placeholder').forEach(el => {
+      el.src = src;
+    });
+    // White/inverted version (on dark backgrounds)
+    document.querySelectorAll('.logo-placeholder-inv').forEach(el => {
+      el.src = src;
+    });
+  }
+
+  // Try to load the uploaded image file via window.fs (Claude artifact file API)
+  async function loadUploadedLogo() {
+    try {
+      const data = await window.fs.readFile('image0.png', { encoding: 'base64' });
+      const src = 'data:image/png;base64,' + data;
+      window.LOGO_SRC = src;
+      setLogos(src);
+    } catch(e) {
+      // fallback: try jpg
+      try {
+        const data = await window.fs.readFile('image0.jpg', { encoding: 'base64' });
+        const src = 'data:image/jpeg;base64,' + data;
+        window.LOGO_SRC = src;
+        setLogos(src);
+      } catch(e2) {
+        // keep fallback SVG visible
+      }
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', loadUploadedLogo);
+</script>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#">
+      <!-- Fallback inline SVG shown until real logo loads -->
+      <img class="logo-placeholder logo-dark" src="" alt="DFW Housing Group"
+           style="display:none" id="nav-img"/>
+      <svg id="nav-svg-fallback" xmlns="http://www.w3.org/2000/svg" height="44" viewBox="0 0 500 130">
+        <text x="0" y="96" font-family="'Arial Black',Impact,sans-serif" font-size="110" font-weight="900" fill="#1a1a1a" letter-spacing="-4">DFW</text>
+        <polygon points="368,6 386,52 436,52 397,80 412,126 368,98 324,126 339,80 300,52 350,52"
+                 fill="none" stroke="#1a1a1a" stroke-width="7" stroke-linejoin="miter"/>
+        <text x="4" y="124" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#1a1a1a" letter-spacing="12">HOUSING GROUP</text>
+      </svg>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#invest">Investment</a></li>
+      <li><a href="#why">About</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#contact" class="nav-cta">Invest Now</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="eyebrow hero-eyebrow">Private Investment · DFW Metroplex</div>
+      <h1 class="hero-title">
+        Where Capital<br>
+        Meets <em>Texas</em><br>
+        Real Estate
+        <span class="rule"></span>
+      </h1>
+      <p class="hero-sub">
+        We partner with <strong>private investors</strong> to fund ground-up new construction and strategic flips across Dallas–Fort Worth — delivering strong, asset-backed returns.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Become an Investor</a>
+        <a href="#invest" class="btn-secondary">View Opportunities</a>
+      </div>
+      <div class="hero-contact">
+        <div class="hc"><div class="hc-label">Principal</div><div class="hc-val">Salomon Gamero</div></div>
+        <div class="hc"><div class="hc-label">Phone</div><div class="hc-val"><a href="tel:9402222384">(940) 222-2384</a></div></div>
+        <div class="hc"><div class="hc-label">Email</div><div class="hc-val"><a href="mailto:info@dfwhg.com">info@dfwhg.com</a></div></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img class="hero-bg" src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1000&q=85" alt="Luxury DFW home"/>
+      <div class="hero-float">
+        <img class="logo-placeholder logo-sm" src="" alt="DFW Housing Group" style="display:none"/>
+        <svg class="logo-sm" id="float-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 130" style="height:32px;width:auto">
+          <text x="0" y="96" font-family="'Arial Black',Impact,sans-serif" font-size="110" font-weight="900" fill="#1a1a1a" letter-spacing="-4">DFW</text>
+          <polygon points="368,6 386,52 436,52 397,80 412,126 368,98 324,126 339,80 300,52 350,52" fill="none" stroke="#1a1a1a" stroke-width="7" stroke-linejoin="miter"/>
+          <text x="4" y="124" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#1a1a1a" letter-spacing="12">HOUSING GROUP</text>
+        </svg>
+        <div class="hero-float-text">DFW Metroplex Specialists</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAT BAND -->
+  <div class="band">
+    <div class="band-item"><div class="band-num">#1</div><div class="band-label">Fastest-Growing US Metro</div></div>
+    <div class="band-item"><div class="band-num">2</div><div class="band-label">Proven Investment Strategies</div></div>
+    <div class="band-item"><div class="band-num">DFW</div><div class="band-label">Exclusive Market Focus</div></div>
+    <div class="band-item"><div class="band-num">★</div><div class="band-label">Operator on the Ground</div></div>
+  </div>
+
+  <!-- MARQUEE -->
+  <div class="marquee">
+    <div class="marquee-track">
+      <span class="m-item">New Construction</span><span class="m-item m-dot">✦</span>
+      <span class="m-item">Fix &amp; Flip</span><span class="m-item m-dot">✦</span>
+      <span class="m-item">Private Capital</span><span class="m-item m-dot">✦</span>
+      <span class="m-item">Dallas · Fort Worth</span><span class="m-item m-dot">✦</span>
+      <span class="m-item">Asset-Backed Returns</span><span class="m-item m-dot">✦</span>
+      <span class="m-item">DFW Housing Group</span><span class="m-item m-dot">✦</span>
+      <span class="m-item">New Construction</span><span class="m-item m-dot">✦</span>
+      <span class="m-item">Fix &amp; Flip</span><span class="m-item m-dot">✦</span>
+      <span class="m-item">Private Capital</span><span class="m-item m-dot">✦</span>
+      <span class="m-item">Dallas · Fort Worth</span><span class="m-item m-dot">✦</span>
+      <span class="m-item">Asset-Backed Returns</span><span class="m-item m-dot">✦</span>
+      <span class="m-item">DFW Housing Group</span><span class="m-item m-dot">✦</span>
+    </div>
+  </div>
+
+  <!-- INVEST -->
+  <section class="invest" id="invest">
+    <div class="invest-head">
+      <div>
+        <div class="eyebrow" style="margin-bottom:24px">Investment Opportunities</div>
+        <h2 class="invest-head-title">Where Your Capital <em>Works</em></h2>
+      </div>
+      <p class="invest-head-right">Two focused strategies in one of the most resilient and high-demand housing markets in the United States. Your capital is secured by real property at every stage.</p>
+    </div>
+    <div class="invest-grid">
+      <div class="invest-card">
+        <div class="ic-num">01 — Primary</div>
+        <h3 class="ic-title">New<br><em>Construction</em></h3>
+        <div class="ic-rule"></div>
+        <p class="ic-desc">Our core strategy. We source infill lots and off-market land across the DFW metroplex, manage the full design-build process, and deliver finished product to a strong, active buyer pool in the region's most sought-after submarkets.</p>
+      </div>
+      <div class="invest-card">
+        <div class="ic-num">02 — Secondary</div>
+        <h3 class="ic-title">Fix <em>&amp;</em><br>Flip</h3>
+        <div class="ic-rule"></div>
+        <p class="ic-desc">We identify undervalued properties, execute precisely scoped renovations with our vetted contractor network, and return homes to market at peak condition. Short timelines, strong margins, real results.</p>
+      </div>
+      <div class="invest-card">
+        <div class="ic-num">03 — Partner</div>
+        <h3 class="ic-title">Private<br><em>Lending</em></h3>
+        <div class="ic-rule"></div>
+        <p class="ic-desc">Prefer a secured debt position? We structure deals with private lenders seeking short-term, asset-backed returns without an equity stake. Reach out to explore current deal flow and lending terms.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="why" id="why">
+    <div class="why-left">
+      <div class="eyebrow">Why DFW Housing Group</div>
+      <h2 class="why-title">Local Expertise.<br><em>Investor First.</em></h2>
+      <p class="why-body">We are not a distant fund managing assets from afar. We are operators on the ground in DFW, every day. <strong>That proximity is your advantage</strong> — in deal quality, execution speed, and local market intelligence that no algorithm can replicate.</p>
+      <div class="contact-card">
+        <div class="cc-logo-wrap">
+          <img class="logo-placeholder" src="" alt="DFW Housing Group" style="height:40px;width:auto;display:none"/>
+          <svg xmlns="http://www.w3.org/2000/svg" id="why-svg" viewBox="0 0 500 130" style="height:40px;width:auto;display:block">
+            <text x="0" y="96" font-family="'Arial Black',Impact,sans-serif" font-size="110" font-weight="900" fill="#1a1a1a" letter-spacing="-4">DFW</text>
+            <polygon points="368,6 386,52 436,52 397,80 412,126 368,98 324,126 339,80 300,52 350,52" fill="none" stroke="#1a1a1a" stroke-width="7" stroke-linejoin="miter"/>
+            <text x="4" y="124" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#1a1a1a" letter-spacing="12">HOUSING GROUP</text>
+          </svg>
+        </div>
+        <div class="cc-name">Salomon Gamero</div>
+        <div class="cc-title-label">Principal — DFW Housing Group</div>
+        <div class="cc-row"><span class="cc-icon">✆</span><a href="tel:9402222384">(940) 222-2384</a></div>
+        <div class="cc-row"><span class="cc-icon">@</span><a href="mailto:info@dfwhg.com">info@dfwhg.com</a></div>
+        <div class="cc-row"><span class="cc-icon">◎</span>Dallas–Fort Worth Metroplex, TX</div>
+      </div>
+    </div>
+    <div class="why-right">
+      <div class="why-item"><div class="wi-num">i.</div><div class="wi-title">Deep Market Intelligence</div><p class="wi-desc">Years of operating exclusively in DFW means we know which neighborhoods are appreciating, what buyers demand, and how to price finished product for maximum velocity.</p></div>
+      <div class="why-item"><div class="wi-num">ii.</div><div class="wi-title">Off-Market Deal Access</div><p class="wi-desc">Our relationships with wholesalers, agents, and motivated sellers give us access to opportunities before they ever reach the open market.</p></div>
+      <div class="why-item"><div class="wi-num">iii.</div><div class="wi-title">Trusted Contractor Network</div><p class="wi-desc">Established relationships with reliable tradespeople ensure projects stay on schedule and on budget — without the quality compromises.</p></div>
+      <div class="why-item"><div class="wi-num">iv.</div><div class="wi-title">Complete Transparency</div><p class="wi-desc">From acquisition through closing, every investor receives clear, regular communication — honest numbers, no surprises.</p></div>
+      <div class="why-item"><div class="wi-num">v.</div><div class="wi-title">Aligned Incentives</div><p class="wi-desc">We invest our own capital alongside our partners. When you win, we win. That alignment is the bedrock of every deal we structure.</p></div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process" id="process">
+    <div class="process-head">
+      <div>
+        <div class="eyebrow" style="margin-bottom:20px">How It Works</div>
+        <h2 class="process-title">The Investor <em>Process</em></h2>
+      </div>
+      <p class="process-desc">A straightforward path from first conversation to receiving your returns.</p>
+    </div>
+    <div class="process-grid">
+      <div class="process-card"><div class="pc-step">01</div><div class="pc-title">Connect</div><p class="pc-desc">Reach out to Salomon directly. A brief conversation to understand your investment goals, timeline, and available capital.</p></div>
+      <div class="process-card"><div class="pc-step">02</div><div class="pc-title">Review the Deal</div><p class="pc-desc">We present a fully underwritten opportunity — purchase price, scope, ARV, projected returns, and exit timeline.</p></div>
+      <div class="process-card"><div class="pc-step">03</div><div class="pc-title">Fund &amp; Execute</div><p class="pc-desc">Documentation is signed, capital is secured, and our team begins construction or renovation without delay.</p></div>
+      <div class="process-card"><div class="pc-step">04</div><div class="pc-title">Receive Returns</div><p class="pc-desc">The property sells, the deal closes, and you receive your principal plus agreed returns. Then we bring you the next deal.</p></div>
+    </div>
+  </section>
+
+  <!-- IMAGE BREAK -->
+  <div class="img-break">
+    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6d350a8f?w=1400&q=80" alt="Luxury DFW new build"/>
+    <div class="img-break-overlay"></div>
+    <div class="img-break-text">
+      <p class="ibt-quote">"The DFW metroplex is one of the most compelling real estate markets in the nation — and we build here every day."</p>
+      <p class="ibt-attr">— DFW Housing Group</p>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <section class="cta" id="contact">
+    <div>
+      <div class="eyebrow">Ready to Invest?</div>
+      <h2 class="cta-title">Let's Put Your<br>Capital to <em>Work</em></h2>
+      <p class="cta-sub">The DFW market does not pause. If you're a private investor seeking real estate-backed returns with a local team that executes — we would like to speak with you.</p>
+    </div>
+    <div class="cta-right">
+      <div class="cta-box">
+        <div class="cta-box-label">Get in Touch</div>
+        <div class="cta-box-logo-wrap">
+          <img class="logo-placeholder logo-white" src="" alt="DFW Housing Group" style="height:32px;width:auto;display:none;filter:brightness(0) invert(1);"/>
+          <svg id="cta-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 130" style="height:32px;width:auto;display:block;filter:brightness(0) invert(1);opacity:0.85">
+            <text x="0" y="96" font-family="'Arial Black',Impact,sans-serif" font-size="110" font-weight="900" fill="#1a1a1a" letter-spacing="-4">DFW</text>
+            <polygon points="368,6 386,52 436,52 397,80 412,126 368,98 324,126 339,80 300,52 350,52" fill="none" stroke="#1a1a1a" stroke-width="7" stroke-linejoin="miter"/>
+            <text x="4" y="124" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#1a1a1a" letter-spacing="12">HOUSING GROUP</text>
+          </svg>
+        </div>
+        <div class="cta-box-name">Salomon Gamero</div>
+        <div class="cta-box-row"><span class="cta-box-icon">✆</span><a href="tel:9402222384">(940) 222-2384</a></div>
+        <div class="cta-box-row"><span class="cta-box-icon">@</span><a href="mailto:info@dfwhg.com">info@dfwhg.com</a></div>
+        <div class="cta-box-row"><span class="cta-box-icon">◎</span>Dallas–Fort Worth, TX</div>
+      </div>
+      <a href="mailto:info@dfwhg.com" class="btn-turq">Send an Inquiry</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <img class="logo-placeholder" src="" alt="DFW Housing Group" style="height:44px;width:auto;display:none"/>
+        <svg id="footer-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 130" style="height:44px;width:auto;display:block">
+          <text x="0" y="96" font-family="'Arial Black',Impact,sans-serif" font-size="110" font-weight="900" fill="#1a1a1a" letter-spacing="-4">DFW</text>
+          <polygon points="368,6 386,52 436,52 397,80 412,126 368,98 324,126 339,80 300,52 350,52" fill="none" stroke="#1a1a1a" stroke-width="7" stroke-linejoin="miter"/>
+          <text x="4" y="124" font-family="Arial,sans-serif" font-size="19" font-weight="400" fill="#1a1a1a" letter-spacing="12">HOUSING GROUP</text>
+        </svg>
+        <p class="footer-tagline">Private real estate investment. New construction &amp; strategic flips in the Dallas–Fort Worth metroplex.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-head">Strategies</div>
+        <a href="#invest">New Construction</a>
+        <a href="#invest">Fix &amp; Flip</a>
+        <a href="#invest">Private Lending</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-head">Company</div>
+        <a href="#why">About Us</a>
+        <a href="#process">Our Process</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-head">Contact</div>
+        <a href="tel:9402222384">(940) 222-2384</a>
+        <a href="mailto:info@dfwhg.com">info@dfwhg.com</a>
+        <a href="#">Dallas–Fort Worth, TX</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 DFW Housing Group. All rights reserved.</span>
+      <span class="footer-copy">Dallas · Fort Worth · DFW Metroplex</span>
+    </div>
+  </footer>
+
+  <script>
+    async function loadUploadedLogo() {
+      const candidates = [
+        { file: 'image0.png', mime: 'image/png' },
+        { file: 'image0.jpg', mime: 'image/jpeg' },
+        { file: 'image0.jpeg', mime: 'image/jpeg' },
+        { file: 'image1.png', mime: 'image/png' },
+        { file: 'image1.jpg', mime: 'image/jpeg' },
+      ];
+
+      for (const c of candidates) {
+        try {
+          const data = await window.fs.readFile(c.file, { encoding: 'base64' });
+          const src = `data:${c.mime};base64,${data}`;
+
+          // Replace every fallback SVG with the real image
+          const replacements = [
+            { svg: 'nav-svg-fallback',   img: null,    h: '44px', inv: false },
+            { svg: 'float-svg',          img: null,    h: '32px', inv: false },
+            { svg: 'why-svg',            img: null,    h: '40px', inv: false },
+            { svg: 'cta-svg',            img: null,    h: '32px', inv: true  },
+            { svg: 'footer-svg',         img: null,    h: '44px', inv: false },
+          ];
+
+          replacements.forEach(r => {
+            const svg = document.getElementById(r.svg);
+            if (!svg) return;
+            const img = document.createElement('img');
+            img.src = src;
+            img.alt = 'DFW Housing Group';
+            img.style.height = r.h;
+            img.style.width = 'auto';
+            img.style.display = 'block';
+            if (r.inv) img.style.filter = 'brightness(0) invert(1)';
+            svg.parentNode.replaceChild(img, svg);
+          });
+
+          return; // success — stop trying other files
+        } catch(e) { /* try next */ }
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', loadUploadedLogo);
+  </script>
+</body>
+</html>
